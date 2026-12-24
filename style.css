@@ -135,6 +135,8 @@ body {
 
 .wheel-shell--large {
   height: var(--large-item-h);
+  /* 收掉数字下方的留白，让圆点更靠近数字 */
+  margin-bottom: calc(var(--large-item-h) * -0.1);
 }
 
 .wheel-shell--small {
@@ -215,9 +217,9 @@ body {
 
 /* ===== 大数字正下方的实心点 ===== */
 .winner-dot-btn {
-  margin-top: clamp(8px, 2vh, 20px);
+  margin-top: 0;
   width: 76px;
-  height: 56px;
+  height: 36px;
   border: none;
   background: transparent;
   display: flex;
@@ -328,7 +330,7 @@ body {
   }
 
   .winner-dot-btn {
-    margin-top: clamp(2px, 1.2vh, 12px);
-    height: 44px;
+    margin-top: 0;
+    height: 32px;
   }
 }
