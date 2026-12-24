@@ -2,7 +2,17 @@
   const STORAGE_KEY = "guandan_scoreboard_v1";
 
   // 掼蛋牌级：2 到 A
-  const RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
+  // 掼蛋牌级：2 到 K，然后是 A1、A2、A3（A 右下角带小号数字）
+  const RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A1", "A2", "A3"];
+
+  // 把 "A1" 这类级数渲染成 A 加右下角小号数字
+  function formatLabel(label) {
+    const match = /^A(\d)$/.exec(label);
+    if (match) {
+      return `<span class="rank-label">A<sub>${match[1]}</sub></span>`;
+    }
+    return label;
+  }
   // 局数比分：0 到 99
   const MATCH_SCORES = Array.from({ length: 100 }, (_, i) => String(i));
 
@@ -53,7 +63,7 @@
       div.className = "wheel-item";
       div.role = "option";
       div.dataset.index = String(idx);
-      div.textContent = label;
+      div.innerHTML = formatLabel(label);
       frag.appendChild(div);
     });
     el.appendChild(frag);

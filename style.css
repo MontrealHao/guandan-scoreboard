@@ -188,6 +188,23 @@ body {
   letter-spacing: -0.02em;
 }
 
+/* A 级数右下角的小号数字（A1 / A2 / A3） */
+.rank-label {
+  display: inline-flex;
+  align-items: flex-end;
+  line-height: 1;
+}
+
+.rank-label sub {
+  position: relative;
+  bottom: -0.04em;
+  margin-left: 0.02em;
+  font-size: 0.36em;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: baseline;
+}
+
 /* 左右红蓝配色 */
 .wheel--left .wheel-item {
   color: var(--team-red);
