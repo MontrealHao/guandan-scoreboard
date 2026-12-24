@@ -6,8 +6,8 @@
   --accent-right: #fb7185;
   --dot-active: #f8fafc;
   --dot-inactive: rgba(248, 250, 252, 0.16);
-  --large-item-h: clamp(136px, 34vh, 260px);
-  --small-item-h: clamp(54px, 11vh, 84px);
+  --large-item-h: clamp(200px, 44vh, 360px);
+  --small-item-h: clamp(76px, 14vh, 120px);
 }
 
 * {
@@ -52,9 +52,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(6px, 2vw, 16px);
-  padding: 4px 18px;
-  margin-bottom: clamp(6px, 1.5vh, 12px);
+  gap: clamp(8px, 2.5vw, 20px);
+  padding: 4px 24px;
+  margin-bottom: clamp(4px, 1.2vh, 12px);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.07);
@@ -62,17 +62,17 @@ body {
 
 /* ===== 左右两端：当前局级数（大数字） ===== */
 .round-score {
-  width: auto;
+  width: 100%;
+  max-width: 1120px;
   flex: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(8px, 3vw, 28px);
+  gap: clamp(2px, 1vw, 24px);
 }
 
 .side {
-  flex: none;
-  width: clamp(120px, 38vw, 280px);
+  flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -111,7 +111,7 @@ body {
 }
 
 .wheel-shell--small {
-  width: clamp(44px, 11vw, 68px);
+  width: clamp(72px, 19vw, 116px);
   height: var(--small-item-h);
 }
 
@@ -147,14 +147,14 @@ body {
 
 .wheel--large .wheel-item {
   height: var(--large-item-h);
-  font-size: clamp(96px, 28vw, 220px);
+  font-size: clamp(148px, 42vw, 320px);
   font-weight: 800;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.05em;
 }
 
 .wheel--small .wheel-item {
   height: var(--small-item-h);
-  font-size: clamp(28px, 7vw, 46px);
+  font-size: clamp(52px, 13vw, 84px);
   font-weight: 700;
   letter-spacing: -0.02em;
   color: rgba(248, 250, 252, 0.92);
@@ -169,20 +169,20 @@ body {
 }
 
 .colon--large {
-  font-size: clamp(48px, 12vw, 110px);
+  font-size: clamp(64px, 16vw, 140px);
   margin-bottom: clamp(44px, 9vh, 72px);
 }
 
 .colon--small {
-  font-size: clamp(22px, 5vw, 34px);
-  transform: translateY(-2px);
+  font-size: clamp(38px, 9vw, 64px);
+  transform: translateY(-3px);
 }
 
 /* ===== 大数字正下方的实心点 ===== */
 .winner-dot-btn {
-  margin-top: clamp(10px, 2.5vh, 24px);
-  width: 68px;
-  height: 52px;
+  margin-top: clamp(8px, 2vh, 20px);
+  width: 76px;
+  height: 56px;
   border: none;
   background: transparent;
   display: flex;
@@ -194,8 +194,8 @@ body {
 }
 
 .winner-dot {
-  width: clamp(18px, 3.6vw, 24px);
-  height: clamp(18px, 3.6vw, 24px);
+  width: clamp(22px, 4.5vw, 30px);
+  height: clamp(22px, 4.5vw, 30px);
   border-radius: 50%;
   background: transparent;
   border: 2px solid var(--dot-inactive);
@@ -244,25 +244,37 @@ body {
 /* ===== 横屏优化（iPhone 横着放桌上当计分牌） ===== */
 @media (orientation: landscape) {
   :root {
-    --large-item-h: clamp(140px, 50vh, 260px);
-    --small-item-h: clamp(44px, 14vh, 68px);
+    --large-item-h: clamp(180px, 58vh, 340px);
+    --small-item-h: clamp(56px, 18vh, 96px);
   }
 
   .match-score {
-    padding: 2px 16px;
+    padding: 2px 20px;
+  }
+
+  .wheel-shell--small {
+    width: clamp(64px, 16vh, 108px);
   }
 
   .wheel--large .wheel-item {
-    font-size: clamp(110px, 34vh, 220px);
+    font-size: clamp(150px, 50vh, 320px);
+  }
+
+  .wheel--small .wheel-item {
+    font-size: clamp(44px, 14vh, 76px);
   }
 
   .colon--large {
-    font-size: clamp(54px, 16vh, 108px);
-    margin-bottom: clamp(34px, 10vh, 58px);
+    font-size: clamp(68px, 20vh, 140px);
+    margin-bottom: clamp(32px, 9vh, 56px);
+  }
+
+  .colon--small {
+    font-size: clamp(32px, 10vh, 56px);
   }
 
   .winner-dot-btn {
-    margin-top: clamp(4px, 1.8vh, 14px);
-    height: 40px;
+    margin-top: clamp(2px, 1.2vh, 12px);
+    height: 44px;
   }
 }
