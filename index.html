@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="掼蛋计分" />
+  <meta name="theme-color" content="#0B0D12" />
+  <title>掼蛋计分器</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="scoreboard" aria-label="掼蛋计分器">
+    <!-- 中间偏上方：局数比分（面积较小） -->
+    <section class="match-score" aria-label="当前局数比分">
+      <div class="wheel-shell wheel-shell--small">
+        <div class="wheel wheel--small" id="match-left" role="listbox" aria-label="左方局数"></div>
+      </div>
+      <span class="colon colon--small" aria-hidden="true">:</span>
+      <div class="wheel-shell wheel-shell--small">
+        <div class="wheel wheel--small" id="match-right" role="listbox" aria-label="右方局数"></div>
+      </div>
+    </section>
+
+    <!-- 左右两端：当前局小分 / 级数（面积较大） + 正下方实心点 -->
+    <section class="round-score" aria-label="当前局级数比分">
+      <!-- 左侧 -->
+      <div class="side side--left">
+        <div class="wheel-shell wheel-shell--large">
+          <div class="wheel wheel--large" id="round-left" role="listbox" aria-label="左方级数"></div>
+        </div>
+        <button
+          type="button"
+          class="winner-dot-btn"
+          id="dot-left"
+          data-side="left"
+          aria-label="选择左方当前领先"
+          aria-pressed="false"
+        >
+          <span class="winner-dot"></span>
+        </button>
+      </div>
+
+      <span class="colon colon--large" aria-hidden="true">:</span>
+
+      <!-- 右侧 -->
+      <div class="side side--right">
+        <div class="wheel-shell wheel-shell--large">
+          <div class="wheel wheel--large" id="round-right" role="listbox" aria-label="右方级数"></div>
+        </div>
+        <button
+          type="button"
+          class="winner-dot-btn"
+          id="dot-right"
+          data-side="right"
+          aria-label="选择右方当前领先"
+          aria-pressed="false"
+        >
+          <span class="winner-dot"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 角落极简重置按钮 -->
+    <button type="button" class="reset-btn" id="reset-btn" aria-label="重置比分" title="重置比分">
+      重置
+    </button>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "掼蛋计分器",
+  "short_name": "掼蛋计分",
+  "description": "简洁全屏的 iPhone 掼蛋计分器",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B0D12",
+  "theme_color": "#0B0D12",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

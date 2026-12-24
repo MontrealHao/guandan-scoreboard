@@ -1,0 +1,268 @@
+:root {
+  --bg: #0b0d12;
+  --fg: #f8fafc;
+  --fg-muted: rgba(248, 250, 252, 0.35);
+  --accent-left: #38bdf8;
+  --accent-right: #fb7185;
+  --dot-active: #f8fafc;
+  --dot-inactive: rgba(248, 250, 252, 0.16);
+  --large-item-h: clamp(136px, 34vh, 260px);
+  --small-item-h: clamp(54px, 11vh, 84px);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  touch-action: manipulation;
+}
+
+.scoreboard {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: max(env(safe-area-inset-top), 14px);
+  padding-bottom: max(env(safe-area-inset-bottom), 14px);
+  padding-left: max(env(safe-area-inset-left), 16px);
+  padding-right: max(env(safe-area-inset-right), 16px);
+}
+
+/* ===== 中间偏上方：局数比分（小数字） ===== */
+.match-score {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 2vw, 16px);
+  padding: 4px 18px;
+  margin-bottom: clamp(6px, 1.5vh, 12px);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* ===== 左右两端：当前局级数（大数字） ===== */
+.round-score {
+  width: auto;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 3vw, 28px);
+}
+
+.side {
+  flex: none;
+  width: clamp(120px, 38vw, 280px);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== 滚轮容器 ===== */
+.wheel-shell {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  /* 上下边缘柔和渐变，突出当前选中项 */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.55) 18%,
+    #000 32%,
+    #000 68%,
+    rgba(0, 0, 0, 0.55) 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.55) 18%,
+    #000 32%,
+    #000 68%,
+    rgba(0, 0, 0, 0.55) 82%,
+    transparent 100%
+  );
+}
+
+.wheel-shell--large {
+  height: var(--large-item-h);
+}
+
+.wheel-shell--small {
+  width: clamp(44px, 11vw, 68px);
+  height: var(--small-item-h);
+}
+
+.wheel {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  overscroll-behavior-y: contain;
+  cursor: grab;
+}
+
+.wheel:active {
+  cursor: grabbing;
+}
+
+.wheel::-webkit-scrollbar {
+  display: none;
+}
+
+.wheel-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.wheel--large .wheel-item {
+  height: var(--large-item-h);
+  font-size: clamp(96px, 28vw, 220px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.wheel--small .wheel-item {
+  height: var(--small-item-h);
+  font-size: clamp(28px, 7vw, 46px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: rgba(248, 250, 252, 0.92);
+}
+
+/* 冒号分隔符 */
+.colon {
+  flex: none;
+  font-weight: 700;
+  color: var(--fg-muted);
+  line-height: 1;
+}
+
+.colon--large {
+  font-size: clamp(48px, 12vw, 110px);
+  margin-bottom: clamp(44px, 9vh, 72px);
+}
+
+.colon--small {
+  font-size: clamp(22px, 5vw, 34px);
+  transform: translateY(-2px);
+}
+
+/* ===== 大数字正下方的实心点 ===== */
+.winner-dot-btn {
+  margin-top: clamp(10px, 2.5vh, 24px);
+  width: 68px;
+  height: 52px;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+}
+
+.winner-dot {
+  width: clamp(18px, 3.6vw, 24px);
+  height: clamp(18px, 3.6vw, 24px);
+  border-radius: 50%;
+  background: transparent;
+  border: 2px solid var(--dot-inactive);
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.winner-dot-btn[aria-pressed="true"] .winner-dot {
+  background: var(--dot-active);
+  border-color: var(--dot-active);
+  transform: scale(1.15);
+  box-shadow: 0 0 18px rgba(248, 250, 252, 0.65);
+}
+
+.winner-dot-btn:active .winner-dot {
+  transform: scale(0.92);
+}
+
+/* ===== 极简重置按钮 ===== */
+.reset-btn {
+  position: absolute;
+  right: max(env(safe-area-inset-right), 16px);
+  bottom: max(env(safe-area-inset-bottom), 14px);
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(248, 250, 252, 0.55);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.reset-btn:hover,
+.reset-btn:active {
+  color: rgba(248, 250, 252, 0.85);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.reset-btn.confirming {
+  color: #fda4af;
+  border-color: rgba(251, 113, 133, 0.45);
+  background: rgba(251, 113, 133, 0.12);
+}
+
+/* ===== 横屏优化（iPhone 横着放桌上当计分牌） ===== */
+@media (orientation: landscape) {
+  :root {
+    --large-item-h: clamp(140px, 50vh, 260px);
+    --small-item-h: clamp(44px, 14vh, 68px);
+  }
+
+  .match-score {
+    padding: 2px 16px;
+  }
+
+  .wheel--large .wheel-item {
+    font-size: clamp(110px, 34vh, 220px);
+  }
+
+  .colon--large {
+    font-size: clamp(54px, 16vh, 108px);
+    margin-bottom: clamp(34px, 10vh, 58px);
+  }
+
+  .winner-dot-btn {
+    margin-top: clamp(4px, 1.8vh, 14px);
+    height: 40px;
+  }
+}
