@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="掼蛋计分" />
-  <meta name="theme-color" content="#0B0D12" />
+  <meta name="theme-color" content="#151821" />
   <title>掼蛋计分器</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
@@ -15,14 +15,21 @@
 </head>
 <body>
   <main class="scoreboard" aria-label="掼蛋计分器">
+    <!-- 小数字正上方：队名 -->
+    <div class="team-title" aria-label="对阵双方">
+      <span class="team-name team-name--left">崔孙队</span>
+      <span class="team-vs">VS</span>
+      <span class="team-name team-name--right">马刘队</span>
+    </div>
+
     <!-- 中间偏上方：局数比分（面积较小） -->
     <section class="match-score" aria-label="当前局数比分">
       <div class="wheel-shell wheel-shell--small">
-        <div class="wheel wheel--small" id="match-left" role="listbox" aria-label="左方局数"></div>
+        <div class="wheel wheel--small wheel--left" id="match-left" role="listbox" aria-label="左方局数"></div>
       </div>
       <span class="colon colon--small" aria-hidden="true">:</span>
       <div class="wheel-shell wheel-shell--small">
-        <div class="wheel wheel--small" id="match-right" role="listbox" aria-label="右方局数"></div>
+        <div class="wheel wheel--small wheel--right" id="match-right" role="listbox" aria-label="右方局数"></div>
       </div>
     </section>
 
@@ -31,11 +38,11 @@
       <!-- 左侧 -->
       <div class="side side--left">
         <div class="wheel-shell wheel-shell--large">
-          <div class="wheel wheel--large" id="round-left" role="listbox" aria-label="左方级数"></div>
+          <div class="wheel wheel--large wheel--left" id="round-left" role="listbox" aria-label="左方级数"></div>
         </div>
         <button
           type="button"
-          class="winner-dot-btn"
+          class="winner-dot-btn winner-dot-btn--left"
           id="dot-left"
           data-side="left"
           aria-label="选择左方当前领先"
@@ -50,11 +57,11 @@
       <!-- 右侧 -->
       <div class="side side--right">
         <div class="wheel-shell wheel-shell--large">
-          <div class="wheel wheel--large" id="round-right" role="listbox" aria-label="右方级数"></div>
+          <div class="wheel wheel--large wheel--right" id="round-right" role="listbox" aria-label="右方级数"></div>
         </div>
         <button
           type="button"
-          class="winner-dot-btn"
+          class="winner-dot-btn winner-dot-btn--right"
           id="dot-right"
           data-side="right"
           aria-label="选择右方当前领先"
@@ -65,7 +72,10 @@
       </div>
     </section>
 
-    <!-- 角落极简重置按钮 -->
+    <!-- 左下角作者署名 -->
+    <div class="author-tag">作者：小马</div>
+
+    <!-- 角落重置按钮 -->
     <button type="button" class="reset-btn" id="reset-btn" aria-label="重置比分" title="重置比分">
       重置
     </button>
